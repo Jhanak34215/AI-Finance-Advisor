@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Budget Planner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Budget Planner</h1>
+
+<form method="POST">
+
+    <input type="number"
+           name="income"
+           placeholder="Enter Monthly Income"
+           required>
+
+    <button type="submit">
+        Generate Budget
+    </button>
+
+</form>
+
+{% if income %}
+
+<h2>Suggested Budget</h2>
+
+<p>🍔 Food : ₹{{ food }}</p>
+
+<p>🚗 Travel : ₹{{ travel }}</p>
+
+<p>💰 Savings : ₹{{ savings }}</p>
+
+<p>📚 Education : ₹{{ education }}</p>
+
+<p>🎮 Entertainment : ₹{{ entertainment }}</p>
+
+{% endif %}
+
+</body>
+
+</html>

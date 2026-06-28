@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <h1>Expense Tracker</h1>
+
+   <form method="POST" class="expense-form">
+
+    <h2>Expense History</h2>
+
+<table>
+
+<tr>
+   <tr>
+    <th>ID</th>
+    <th>Expense</th>
+    <th>Amount</th>
+    <th>Action</th>
+</tr>
+    <select name="category">
+
+    <option value="Food">Food</option>
+
+    <option value="Travel">Travel</option>
+
+    <option value="Education">Education</option>
+
+    <option value="Entertainment">Entertainment</option>
+
+</select>
+</tr>
+
+{% for expense in expenses %}
+
+<tr>
+    <td>{{ expense[0] }}</td>
+    <td>{{ expense[1] }}</td>
+    <td>₹{{ expense[2] }}</td>
+
+    <td>
+        <a href="/delete/{{ expense[0] }}">
+            Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</form>
+
+</div>
+
+</body>
+</html>
